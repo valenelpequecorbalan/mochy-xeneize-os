@@ -1,0 +1,466 @@
+{
+  "id": "xeneize-os",
+  "name": "Xeneize OS",
+  "version": "1.0.0",
+  "author": "Valentino Corbalán",
+  "description": "Primera versión pública. Liquid Glass azul y oro para Mochy: mini player degradado, letra amarilla, tarjetas y barra a juego, video de fondo.",
+  "icon": "images/icon.png",
+  "banner": "images/banner.png",
+
+  "look": {
+    "accentColor": "#F3B229",
+    "dynamicTheme": "false",
+    "pureBlack": "true",
+    "playerStyle": "MODULE",
+    "homeStyle": "HOP_IN",
+    "playlistStyle": "FLOW",
+    "thumbnailCornerRadius": "22",
+    "lyricsMotionStyle": "MOTION",
+    "flagshipBackground": "DARK_GRADIENT",
+    "playerBackground": "DARK_GRADIENT",
+    "blur": "true",
+    "blurQuality": "HIGH",
+    "blurStrengthPx": "32",
+    "enableProgressiveBlur": "true",
+    "elementBlur": "true",
+    "bottomBar": "MODULE"
+  },
+
+  "font": {
+    "regular": "fonts/BarlowCondensed-Regular.ttf",
+    "bold": "fonts/BarlowCondensed-Bold.ttf",
+    "scope": "app"
+  },
+
+  "glass": {
+    "shader": "glass.agsl",
+    "blur": 7,
+    "margin": 22,
+    "uniforms": {
+      "tintAlpha": 0.42,
+      "bevel": 18,
+      "strength": 14,
+      "spread": 0.06,
+      "saturation": 1.35,
+      "rimAlpha": 0.55,
+      "sheen": 0.1
+    },
+    "outline": false,
+    "shadow": true,
+    "fallback": { "tint": "#B812141A", "rim": "#66F3B229", "sheen": 0.12 }
+  },
+
+  "appBackground": {
+    "type": "playingCover",
+    "blur": 50,
+    "dim": 0.45,
+    "opacity": 1,
+    "layers": [
+      { "type": "gradient", "colors": ["#660A1730", "#00000000"], "opacity": 0.5 }
+    ]
+  },
+
+  "floating": {
+    "bubble": ["#C00E1F3C", "#C016305A"],
+    "gradient": "diagonal",
+    "ink": "#FFFFFF",
+    "waiting": "#99FFFFFF",
+    "soft": "#AAF3B229",
+    "progressColor": "accent",
+    "trackColor": "#33FFFFFF",
+    "corner": 26,
+    "tail": false,
+    "border": 1,
+    "borderColor": "#40F3B229",
+    "coverShape": "rounded",
+    "coverCorner": 12,
+    "opacity": 0.94,
+    "blur": 30,
+    "fontSize": 15,
+    "weight": "semibold",
+    "shadow": true,
+    "widthScale": 1.05
+  },
+
+  "sheet": {
+    "surface": "#C40D1B33",
+    "rowSurface": "#22FFFFFF",
+    "ink": "#FFFFFF",
+    "accent": "#F3B229",
+    "corner": 30,
+    "rowCorner": 18,
+    "dim": 0.6,
+    "glass": 28,
+    "stroke": 1,
+    "strokeColor": "#40F3B229"
+  },
+
+  "menu": {
+    "layout": "grid",
+    "columns": 3,
+    "dim": 0.6,
+    "backdropBlur": 24,
+    "glass": 26,
+    "fill": ["#B30C1B33"],
+    "activeFill": "accent",
+    "ink": "#FFFFFF",
+    "labelColor": "#EEFFFFFF",
+    "labelFill": "#99121F3C",
+    "corner": 22,
+    "stroke": 1,
+    "strokeColor": "#40F3B229",
+    "size": 48,
+    "gap": 12,
+    "atBottom": false,
+    "showDefaults": true
+  },
+
+  "bar": {
+    "tabs": [
+      { "tab": "home" },
+      { "tab": "search" },
+      { "tab": "library" },
+      { "page": "historial-xeneize", "label": "Historial" },
+      { "tab": "settings" }
+    ],
+    "height": 64,
+    "side": 20,
+    "corner": 24,
+    "glass": true,
+    "colors": ["#990E1F3C", "#66103F79"],
+    "gradient": "vertical",
+    "labels": "selected",
+    "iconSize": 24,
+    "color": "#B3FFFFFF",
+    "active": "accent",
+    "indicator": { "type": "pill", "color": "#66F3B229" },
+    "keyframes": {
+      "squish": { "50%": { "scaleX": 1.2, "scaleY": 0.8 } },
+      "hop": { "40%": { "y": -6 } }
+    },
+    "press": { "keyframes": "squish", "duration": 260 },
+    "select": { "keyframes": "hop", "duration": 420, "easing": "back" }
+  },
+
+  "mini": {
+    "background": {
+      "type": "gradient",
+      "colors": ["$miniFondo|#990E1F3C", "$miniFondo2|#66103F79"]
+    },
+    "align": "start",
+    "padding": 6,
+    "keyframes": { "pop": { "40%": { "scale": 1.25 } } },
+    "blocks": [
+      { "type": "column", "gap": 0, "blocks": [
+        { "type": "title", "size": 14 },
+        { "type": "text", "text": "{line}", "size": 11, "color": "$miniLetra|#F3B229" }
+      ] },
+      { "type": "button", "action": "like", "size": 34, "fill": "#00000000", "color": "#F3B229",
+        "on": { "like": { "keyframes": "pop", "duration": 400 } } },
+      { "type": "button", "action": "playPause", "size": 36, "fill": "#26FFFFFF" },
+      { "type": "button", "action": "next", "size": 34, "fill": "#00000000" }
+    ]
+  },
+
+  "settings": [
+    {
+      "key": "miniFondo",
+      "label": "Mini player · color azul",
+      "type": "select",
+      "default": "#990E1F3C",
+      "options": [
+        { "value": "#990E1F3C", "label": "Azul xeneize (con vidrio)" },
+        { "value": "#994A86E8", "label": "Azul bandera (con vidrio)" },
+        { "value": "#00000000", "label": "Solo vidrio, sin azul" }
+      ]
+    },
+    {
+      "key": "miniFondo2",
+      "label": "Mini player · segundo tono",
+      "type": "select",
+      "default": "#66103F79",
+      "options": [
+        { "value": "#66103F79", "label": "Azul inferior" },
+        { "value": "#660B1F3C", "label": "Azul profundo" },
+        { "value": "#00000000", "label": "Transparente abajo" }
+      ]
+    },
+    {
+      "key": "miniLetra",
+      "label": "Mini player · color de la letra",
+      "type": "select",
+      "default": "#F3B229",
+      "options": [
+        { "value": "#F3B229", "label": "Amarillo xeneize" },
+        { "value": "#FFD54A", "label": "Amarillo claro" },
+        { "value": "#FFFFFF", "label": "Blanco" }
+      ]
+    },
+    {
+      "key": "color",
+      "label": "Color principal",
+      "type": "select",
+      "default": "oro",
+      "options": [
+        { "value": "oro", "label": "Oro xeneize", "look": { "accentColor": "#F3B229" } },
+        { "value": "azul", "label": "Azul bandera", "look": { "accentColor": "#4A86E8" } }
+      ]
+    },
+    {
+      "key": "estilo",
+      "label": "Vidrio",
+      "type": "select",
+      "default": "liquid",
+      "options": [
+        { "value": "liquid", "label": "Liquid glass", "description": "Lente en los bordes, tinte suave.",
+          "glass": { "blur": 7, "uniforms": { "tintAlpha": 0.42, "bevel": 18, "strength": 14, "saturation": 1.35, "rimAlpha": 0.55 } } },
+        { "value": "clear", "label": "Vidrio transparente", "description": "Casi sin tinte, ideal con portadas claras.",
+          "glass": { "blur": 2.5, "uniforms": { "tintAlpha": 0.16, "bevel": 22, "strength": 18, "saturation": 1.2, "rimAlpha": 0.7 } } },
+        { "value": "frost", "label": "Frost de Mochy", "description": "Vuelve al vidrio esmerilado original.",
+          "look": { "bottomBar": "FROSTED" } }
+      ]
+    },
+    { "key": "iris", "label": "Reflejo iridiscente", "type": "toggle", "default": "true",
+      "description": "Un borde con franja de color. Se apaga solo con blur en baja calidad.",
+      "glass": { "uniforms": { "spread": 0.06 } } },
+    { "key": "esquinasSuaves", "label": "Portadas más redondas", "type": "toggle", "default": "false",
+      "look": { "thumbnailCornerRadius": "22" } },
+    { "key": "linea", "label": "Línea dorada en el player", "type": "toggle", "default": "true" },
+    { "key": "kick", "label": "La portada late con el bajo", "type": "toggle", "default": "false" },
+    {
+      "key": "libTab",
+      "label": "Pestaña inicial de biblioteca",
+      "type": "select",
+      "default": "playlists",
+      "options": [
+        { "value": "playlists", "label": "Playlists" },
+        { "value": "songs", "label": "Canciones" },
+        { "value": "albums", "label": "Álbumes" },
+        { "value": "artists", "label": "Artistas" }
+      ]
+    }
+  ],
+
+  "player": {
+    "name": "Xeneize OS",
+    "background": [
+      { "type": "liveCover", "media": ["video", "animated"], "fallback": { "type": "blurredCover" } },
+      { "type": "gradient", "colors": ["#660A1730", "#00000000"], "opacity": 0.4 }
+    ],
+    "dim": 0.45,
+    "padding": 22,
+    "align": "start",
+
+    "keyframes": {
+      "pop": { "0%": { "scale": 0.8, "opacity": 0, "blur": 12 }, "65%": { "scale": 1.04 } },
+      "kick": { "from": { "scale": 1 }, "to": { "scale": 1.09 } },
+      "shimmer": [ { "at": 0, "opacity": 0.5 }, { "at": 0.5, "opacity": 1 }, { "at": 1, "opacity": 0.5 } ]
+    },
+
+    "styles": {
+      "title": { "size": 22, "weight": "bold", "align": "start", "enter": { "keyframes": "pop", "duration": 600, "on": "song" } },
+      "artist": { "color": "inkSoft", "align": "start", "enter": { "keyframes": "pop", "duration": 600, "delay": 80, "on": "song" } },
+      ".gold": { "color": "#F3B229" }
+    },
+
+    "customise": { "title": "Xeneize OS", "settings": ["miniFondo", "miniFondo2", "miniLetra", "color", "estilo", "iris", "linea", "kick"] },
+    "menu": [
+      { "title": "Video a pantalla completa", "action": "fullVideo" },
+      { "title": "Elegir video", "sheet": "videoPicker" },
+      { "title": "Ecualizador H848", "route": "equalizer" },
+      { "title": "Laboratorio de audio", "route": "audio_lab" }
+    ],
+
+    "header": [
+      { "type": "row", "gap": 8, "blocks": [
+        { "type": "cover", "size": 0.1, "corner": 8 },
+        { "type": "column", "gap": 0, "blocks": [
+          { "type": "title", "size": 15, "lines": 2, "align": "start" }
+        ] },
+        { "type": "space", "grow": true },
+        { "type": "button", "action": "fullVideo", "size": 30, "fill": "#22FFFFFF", "color": "#FFFFFF" },
+        { "type": "button", "action": "like", "size": 30, "fill": "#00000000", "color": "#F3B229" }
+      ] }
+    ],
+
+    "blocks": [
+      { "type": "text", "text": "{artist}", "size": 11, "color": "inkSoft", "lines": 2, "align": "start" },
+
+      { "type": "space", "grow": true },
+
+      { "type": "stack", "when": "!@lyrics", "height": 230, "blocks": [
+        { "type": "cover", "size": 0.5, "corner": 28, "blur": 30, "opacity": 0.65, "scale": 1.06,
+          "animate": { "keyframes": "kick", "clock": "bass" } },
+        { "type": "cover", "size": 0.44, "corner": 24, "shadow": true, "when": "kick",
+          "states": { "@paused": { "scale": 0.9, "blur": 3 } }, "transition": "spring", "on": { "song": "pop" } },
+        { "type": "cover", "size": 0.44, "corner": 24, "shadow": true, "when": "!kick",
+          "states": { "@paused": { "scale": 0.9, "blur": 3 } }, "transition": "spring" }
+      ] },
+
+      { "type": "lyrics", "when": "@lyrics", "style": "mochy", "height": 320, "header": false, "enter": "fade" },
+
+      { "type": "space", "grow": true },
+
+      { "type": "shape", "when": "linea", "shape": "line", "height": 2, "color": "#F3B229" },
+      { "type": "space", "size": 10 },
+
+      { "type": "box",
+        "glass": { "blur": 34, "progressive": "topToBottom", "ramp": 0.8, "tint": "$miniFondo|#990E1F3C", "outline": true },
+        "colors": ["$miniFondo|#990E1F3C", "$miniFondo2|#66103F79"], "gradient": "vertical",
+        "corner": 30, "padding": 18, "gap": 10,
+        "stroke": 1, "strokeColor": "#40F3B229", "blocks": [
+        { "type": "progress", "style": "thick", "color": "#F3B229", "track": "#33FFFFFF" },
+        { "type": "row", "gap": 0, "blocks": [
+          { "type": "space", "grow": true },
+          { "type": "controls", "size": 54, "color": "$miniFondo|#990E1F3C" },
+          { "type": "space", "grow": true }
+        ] },
+        { "type": "bottomBar", "style": "volume", "height": 60 }
+      ] },
+
+      { "type": "space", "size": 10 },
+      { "type": "text", "text": "azul y oro · {album}", "class": "gold", "upper": true, "size": 11,
+        "animate": { "keyframes": "shimmer", "duration": 3000 } }
+    ]
+  },
+
+  "pages": [
+    {
+      "id": "inicio-xeneize",
+      "title": "Inicio",
+      "replaces": ["home"],
+      "header": false,
+      "background": { "type": "playingCover", "blur": 52, "dim": 0.55 },
+      "blocks": [
+        { "type": "heading", "text": "Escuchar ahora" },
+        { "type": "searchBar", "glass": { "blur": 26, "progressive": "topToBottom", "ramp": 0.8, "tint": "$miniFondo|#990E1F3C", "outline": true }, "placeholder": "Buscar canciones, artistas, álbumes" },
+        { "type": "nowPlaying", "glass": { "blur": 26, "progressive": "topToBottom", "ramp": 0.8, "tint": "$miniFondo|#990E1F3C", "outline": true }, "showControls": true, "showLyrics": true },
+        { "type": "stats", "glass": { "blur": 26, "progressive": "topToBottom", "ramp": 0.8, "tint": "$miniFondo|#990E1F3C", "outline": true } },
+        { "type": "heading", "text": "Marcado rápido" },
+        { "type": "speedDial", "layout": "grid", "columns": 3, "limit": 9, "empty": "Todavía no fijaste nada" },
+        { "type": "heading", "text": "Para seguir escuchando" },
+        { "type": "songs", "source": "recent", "layout": "row", "limit": 12, "empty": "Todavía no escuchaste canciones", "glass": { "blur": 26, "progressive": "topToBottom", "ramp": 0.8, "tint": "$miniFondo|#990E1F3C", "outline": true } },
+        { "type": "heading", "text": "Tus playlists" },
+        { "type": "playlists", "source": "all", "layout": "row", "limit": 12, "empty": "Todavía no creaste playlists", "glass": { "blur": 26, "progressive": "topToBottom", "ramp": 0.8, "tint": "$miniFondo|#990E1F3C", "outline": true } },
+        { "type": "row", "gap": 10, "blocks": [
+          { "type": "actionButton", "text": "Audio Lab", "route": "audio_lab", "glass": { "blur": 26, "progressive": "topToBottom", "ramp": 0.8, "tint": "$miniFondo|#990E1F3C", "outline": true } },
+          { "type": "actionButton", "text": "Atajos", "sheetPage": "atajos-xeneize", "glass": { "blur": 26, "progressive": "topToBottom", "ramp": 0.8, "tint": "$miniFondo|#990E1F3C", "outline": true } }
+        ] }
+      ]
+    },
+    {
+      "id": "biblioteca-xeneize",
+      "title": "Biblioteca",
+      "replaces": ["library"],
+      "header": false,
+      "background": { "type": "ambient", "dim": 0.35 },
+      "blocks": [
+        { "type": "heading", "text": "Biblioteca" },
+        { "type": "tabs", "setting": "libTab", "glass": { "blur": 26, "progressive": "topToBottom", "ramp": 0.8, "tint": "$miniFondo|#990E1F3C", "outline": true }, "items": [
+          { "value": "playlists", "label": "Playlists" },
+          { "value": "songs", "label": "Canciones" },
+          { "value": "albums", "label": "Álbumes" },
+          { "value": "artists", "label": "Artistas" }
+        ] },
+        { "type": "actionButton", "text": "Nueva playlist", "sheet": "createPlaylist", "when": "libTab=playlists", "glass": { "blur": 26, "progressive": "topToBottom", "ramp": 0.8, "tint": "$miniFondo|#990E1F3C", "outline": true } },
+        { "type": "playlists", "source": "all", "layout": "grid", "columns": 2, "when": "libTab=playlists", "empty": "Todavía no creaste playlists", "glass": { "blur": 26, "progressive": "topToBottom", "ramp": 0.8, "tint": "$miniFondo|#990E1F3C", "outline": true } },
+        { "type": "songs", "source": "library", "searchable": true, "showMenu": true, "when": "libTab=songs", "empty": "Tu biblioteca está vacía", "glass": { "blur": 26, "progressive": "topToBottom", "ramp": 0.8, "tint": "$miniFondo|#990E1F3C", "outline": true } },
+        { "type": "albums", "source": "library", "layout": "grid", "columns": 2, "when": "libTab=albums", "empty": "Todavía no tenés álbumes", "glass": { "blur": 26, "progressive": "topToBottom", "ramp": 0.8, "tint": "$miniFondo|#990E1F3C", "outline": true } },
+        { "type": "artists", "source": "library", "layout": "grid", "columns": 3, "when": "libTab=artists", "empty": "Todavía no tenés artistas", "glass": { "blur": 26, "progressive": "topToBottom", "ramp": 0.8, "tint": "$miniFondo|#990E1F3C", "outline": true } }
+      ]
+    },
+    {
+      "id": "artista-xeneize",
+      "title": "{title}",
+      "replaces": ["artist"],
+      "header": false,
+      "background": { "type": "subjectCover", "blur": 50, "dim": 0.55 },
+      "blocks": [
+        { "type": "artistBanner", "height": 340, "edgeBlur": true, "motion": true, "showAvatar": true, "showLogo": true, "showStats": true, "showActions": true },
+        { "type": "bio", "maxLines": 4, "expandable": true },
+        { "type": "heading", "text": "Canciones top" },
+        { "type": "songs", "source": "subject", "numbers": true, "showMenu": true, "glass": { "blur": 26, "progressive": "topToBottom", "ramp": 0.8, "tint": "$miniFondo|#990E1F3C", "outline": true } },
+        { "type": "heading", "text": "Álbumes" },
+        { "type": "albums", "source": "subject", "layout": "row", "glass": { "blur": 26, "progressive": "topToBottom", "ramp": 0.8, "tint": "$miniFondo|#990E1F3C", "outline": true } },
+        { "type": "heading", "text": "Playlists" },
+        { "type": "playlists", "source": "subject", "layout": "row", "glass": { "blur": 26, "progressive": "topToBottom", "ramp": 0.8, "tint": "$miniFondo|#990E1F3C", "outline": true } },
+        { "type": "heading", "text": "Artistas similares" },
+        { "type": "artists", "source": "subject", "layout": "row", "glass": { "blur": 26, "progressive": "topToBottom", "ramp": 0.8, "tint": "$miniFondo|#990E1F3C", "outline": true } },
+        { "type": "original", "text": "Abrir la página de Mochy", "filled": false }
+      ]
+    },
+    {
+      "id": "lista-xeneize",
+      "title": "{title}",
+      "replaces": ["playlist", "album"],
+      "header": false,
+      "background": { "type": "subjectCover", "blur": 44, "dim": 0.5 },
+      "blocks": [
+        { "type": "cover", "height": 250, "corner": 24 },
+        { "type": "heading", "text": "{title}" },
+        { "type": "text", "text": "{subtitle}" },
+        { "type": "row", "gap": 10, "blocks": [ { "type": "play" }, { "type": "shuffle", "filled": false } ] },
+        { "type": "songs", "source": "subject", "searchable": true, "numbers": true, "showMenu": true, "glass": { "blur": 26, "progressive": "topToBottom", "ramp": 0.8, "tint": "$miniFondo|#990E1F3C", "outline": true } },
+        { "type": "original", "text": "Abrir la página de Mochy", "filled": false }
+      ]
+    },
+    {
+      "id": "ajustes-xeneize",
+      "title": "Ajustes",
+      "replaces": ["mochy_settings"],
+      "header": false,
+      "background": { "type": "ambient", "dim": 0.4 },
+      "blocks": [
+        { "type": "heading", "text": "Ajustes" },
+        { "type": "settingsSearch", "glass": { "blur": 26, "progressive": "topToBottom", "ramp": 0.8, "tint": "$miniFondo|#990E1F3C", "outline": true } },
+        { "type": "heading", "text": "Accesos rápidos (tocá para cambiar)" },
+        { "type": "row", "gap": 10, "blocks": [
+          { "type": "actionButton", "text": "Vidrio y blur", "toggleSetting": "blur", "glass": { "blur": 26, "progressive": "topToBottom", "ramp": 0.8, "tint": "$miniFondo|#990E1F3C", "outline": true } },
+          { "type": "actionButton", "text": "Negro puro", "toggleSetting": "pureBlack", "glass": { "blur": 26, "progressive": "topToBottom", "ramp": 0.8, "tint": "$miniFondo|#990E1F3C", "outline": true } }
+        ] },
+        { "type": "row", "gap": 10, "blocks": [
+          { "type": "actionButton", "text": "Letras flotantes", "toggleSetting": "floatingLyrics", "glass": { "blur": 26, "progressive": "topToBottom", "ramp": 0.8, "tint": "$miniFondo|#990E1F3C", "outline": true } },
+          { "type": "actionButton", "text": "Saltar silencios", "toggleSetting": "skipSilence", "glass": { "blur": 26, "progressive": "topToBottom", "ramp": 0.8, "tint": "$miniFondo|#990E1F3C", "outline": true } }
+        ] },
+        { "type": "heading", "text": "Todos los ajustes" },
+        { "type": "settingsCategories", "layout": "grid", "columns": 2, "glass": { "blur": 26, "progressive": "topToBottom", "ramp": 0.8, "tint": "$miniFondo|#990E1F3C", "outline": true } },
+        { "type": "heading", "text": "Páginas de módulos" },
+        { "type": "moduleSettingsPages" }
+      ]
+    },
+    {
+      "id": "historial-xeneize",
+      "title": "Historial",
+      "replaces": ["history"],
+      "header": false,
+      "background": { "type": "ambient", "dim": 0.4 },
+      "blocks": [
+        { "type": "heading", "text": "Historial" },
+        { "type": "text", "text": "Tus últimas reproducciones", "color": "inkSoft" },
+        { "type": "songs", "source": "recent", "searchable": true, "showMenu": true,
+          "numbers": true, "limit": 100, "empty": "Todavía no escuchaste nada",
+          "glass": { "blur": 26, "progressive": "topToBottom", "ramp": 0.8, "tint": "$miniFondo|#990E1F3C", "outline": true } }
+      ]
+    },
+    {
+      "id": "atajos-xeneize",
+      "title": "Atajos xeneize",
+      "blocks": [
+        { "type": "nowPlaying", "showControls": true, "showLyrics": true },
+        { "type": "lyrics", "height": 180, "blur": 2.5, "sweep": true, "seek": true },
+        { "type": "row", "gap": 10, "blocks": [
+          { "type": "actionButton", "text": "Ecualizador H848", "route": "equalizer" },
+          { "type": "actionButton", "text": "Salida de audio", "sheet": "output" }
+        ] },
+        { "type": "row", "gap": 10, "blocks": [
+          { "type": "actionButton", "text": "Velocidad", "sheet": "speed", "filled": false },
+          { "type": "actionButton", "text": "Info del stream", "sheet": "streamInfo", "filled": false }
+        ] },
+        { "type": "row", "gap": 10, "blocks": [
+          { "type": "actionButton", "text": "Letras flotantes", "toggleSetting": "floatingLyrics", "filled": false },
+          { "type": "actionButton", "text": "Vidrio y blur", "toggleSetting": "blur", "filled": false }
+        ] }
+      ]
+    }
+  ]
+}

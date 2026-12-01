@@ -1,0 +1,11 @@
+# Generado por tools/make_assets.py y build.ps1
+module/images/*.png
+module/fonts/*.ttf
+*.mochyymodule.zip
+
+# Respaldos locales de fuentes anteriores
+tools/legacy-fonts/
+
+# Python
+__pycache__/
+*.pyc
