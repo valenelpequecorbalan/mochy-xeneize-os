@@ -1,6 +1,6 @@
 # Xeneize OS
 
-**Versión 1.0.1 · primera versión pública (primer parche).**
+**Versión 1.0.2 · primera versión pública (segundo parche).**
 
 Un módulo de apariencia para [Mochy Music](https://github.com/realidkroo/Mochy-Music): Liquid Glass azul y oro, con el mismo degradado azul en el mini player, las tarjetas, la barra de navegación y el panel de controles. La letra del mini va en amarillo.
 
@@ -50,6 +50,13 @@ Están en la página del módulo y en **Personalizar** del player:
 ## Compatibilidad
 
 Mochy 8.5.x, Android 8+. El glass corre nativo en Android 13+ y se transpila a OpenGL ES 3.0 con dual-kawase en Android 10–12; en 7–9 usa el `fallback`. Si un shader no compila, Mochy deja el frost por defecto y lo indica en la ficha del módulo.
+
+## Cambios en 1.0.2
+
+- Home usa el mismo degradado azul que Biblioteca: la barra de búsqueda, la tarjeta “Suena ahora”, las estadísticas y la lista de canciones toman el azul del vidrio.
+- La fila de canciones pasó de tarjetas opacas a lista con vidrio (`layout: "list"`), para que también se vea azul.
+
+Probado en emulador antes de publicar.
 
 ## Cambios en 1.0.1
 

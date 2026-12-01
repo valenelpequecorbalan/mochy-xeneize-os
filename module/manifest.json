@@ -1,9 +1,9 @@
 {
   "id": "xeneize-os",
   "name": "Xeneize OS",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "Valentino Corbalán",
-  "description": "Primera versión pública. Liquid Glass azul y oro: tarjetas propias azules, acceso a archivos locales y fondo azul en Biblioteca.",
+  "description": "Primera versión pública. Liquid Glass azul y oro en toda la app: Home azul, listas y tarjetas con vidrio azul.",
   "icon": "images/icon.png",
   "banner": "images/banner.png",
 
@@ -330,7 +330,7 @@
       "title": "Inicio",
       "replaces": ["home"],
       "header": false,
-      "background": { "type": "playingCover", "blur": 52, "dim": 0.55 },
+      "background": { "type": "gradient", "colors": ["#0B1F3C", "#103F79"], "dim": 0.25 },
       "blocks": [
         { "type": "heading", "text": "Escuchar ahora" },
         { "type": "searchBar", "glass": { "blur": 26, "progressive": "topToBottom", "ramp": 0.8, "tint": "$miniFondo|#990E1F3C", "outline": true }, "placeholder": "Buscar canciones, artistas, álbumes" },
@@ -339,7 +339,7 @@
         { "type": "heading", "text": "Marcado rápido" },
         { "type": "speedDial", "layout": "grid", "columns": 3, "limit": 9, "empty": "Todavía no fijaste nada" },
         { "type": "heading", "text": "Para seguir escuchando" },
-        { "type": "songs", "source": "recent", "layout": "row", "limit": 12, "empty": "Todavía no escuchaste canciones", "glass": { "blur": 26, "progressive": "topToBottom", "ramp": 0.8, "tint": "$miniFondo|#990E1F3C", "outline": true } },
+        { "type": "songs", "source": "recent", "layout": "list", "limit": 8, "empty": "Todavía no escuchaste canciones", "glass": 26, "corner": 16, "showMenu": true },
         { "type": "heading", "text": "Tus listas" },
         { "type": "row", "gap": 10, "blocks": [
           { "type": "card", "colors": ["$miniFondo|#990E1F3C", "$miniFondo2|#66103F79"], "corner": 22, "padding": 14, "route": "liked", "blocks": [ { "type": "text", "text": "Liked songs", "size": 13 } ] },
