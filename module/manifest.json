@@ -1,9 +1,9 @@
 {
   "id": "xeneize-os",
   "name": "Xeneize OS",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Valentino Corbalán",
-  "description": "Primera versión pública. Liquid Glass azul y oro para Mochy: mini player degradado, letra amarilla, tarjetas y barra a juego, video de fondo.",
+  "description": "Primera versión pública. Liquid Glass azul y oro: tarjetas propias azules, acceso a archivos locales y fondo azul en Biblioteca.",
   "icon": "images/icon.png",
   "banner": "images/banner.png",
 
@@ -340,11 +340,17 @@
         { "type": "speedDial", "layout": "grid", "columns": 3, "limit": 9, "empty": "Todavía no fijaste nada" },
         { "type": "heading", "text": "Para seguir escuchando" },
         { "type": "songs", "source": "recent", "layout": "row", "limit": 12, "empty": "Todavía no escuchaste canciones", "glass": { "blur": 26, "progressive": "topToBottom", "ramp": 0.8, "tint": "$miniFondo|#990E1F3C", "outline": true } },
-        { "type": "heading", "text": "Tus playlists" },
-        { "type": "playlists", "source": "all", "layout": "row", "limit": 12, "empty": "Todavía no creaste playlists", "glass": { "blur": 26, "progressive": "topToBottom", "ramp": 0.8, "tint": "$miniFondo|#990E1F3C", "outline": true } },
+        { "type": "heading", "text": "Tus listas" },
         { "type": "row", "gap": 10, "blocks": [
-          { "type": "actionButton", "text": "Audio Lab", "route": "audio_lab", "glass": { "blur": 26, "progressive": "topToBottom", "ramp": 0.8, "tint": "$miniFondo|#990E1F3C", "outline": true } },
-          { "type": "actionButton", "text": "Atajos", "sheetPage": "atajos-xeneize", "glass": { "blur": 26, "progressive": "topToBottom", "ramp": 0.8, "tint": "$miniFondo|#990E1F3C", "outline": true } }
+          { "type": "card", "colors": ["$miniFondo|#990E1F3C", "$miniFondo2|#66103F79"], "corner": 22, "padding": 14, "route": "liked", "blocks": [ { "type": "text", "text": "Liked songs", "size": 13 } ] },
+          { "type": "card", "colors": ["$miniFondo|#990E1F3C", "$miniFondo2|#66103F79"], "corner": 22, "padding": 14, "route": "downloaded", "blocks": [ { "type": "text", "text": "Descargadas", "size": 13 } ] },
+          { "type": "card", "colors": ["$miniFondo|#990E1F3C", "$miniFondo2|#66103F79"], "corner": 22, "padding": 14, "route": "top", "blocks": [ { "type": "text", "text": "Top 50", "size": 13 } ] },
+          { "type": "card", "colors": ["$miniFondo|#990E1F3C", "$miniFondo2|#66103F79"], "corner": 22, "padding": 14, "route": "cached", "blocks": [ { "type": "text", "text": "Caché", "size": 13 } ] }
+        ] },
+        { "type": "row", "gap": 10, "blocks": [
+          { "type": "card", "colors": ["$miniFondo|#990E1F3C", "$miniFondo2|#66103F79"], "corner": 22, "padding": 14, "route": "library/local/albums", "blocks": [ { "type": "text", "text": "Canciones locales", "size": 13 } ] },
+          { "type": "card", "colors": ["$miniFondo|#990E1F3C", "$miniFondo2|#66103F79"], "corner": 22, "padding": 14, "route": "audio_lab", "blocks": [ { "type": "text", "text": "Audio Lab", "size": 13 } ] },
+          { "type": "card", "colors": ["$miniFondo|#990E1F3C", "$miniFondo2|#66103F79"], "corner": 22, "padding": 14, "sheetPage": "atajos-xeneize", "blocks": [ { "type": "text", "text": "Atajos", "size": 13 } ] }
         ] }
       ]
     },
@@ -353,7 +359,7 @@
       "title": "Biblioteca",
       "replaces": ["library"],
       "header": false,
-      "background": { "type": "ambient", "dim": 0.35 },
+      "background": { "type": "gradient", "colors": ["#0B1F3C", "#103F79"], "dim": 0.25 },
       "blocks": [
         { "type": "heading", "text": "Biblioteca" },
         { "type": "tabs", "setting": "libTab", "glass": { "blur": 26, "progressive": "topToBottom", "ramp": 0.8, "tint": "$miniFondo|#990E1F3C", "outline": true }, "items": [
@@ -362,8 +368,14 @@
           { "value": "albums", "label": "Álbumes" },
           { "value": "artists", "label": "Artistas" }
         ] },
+        { "type": "row", "gap": 10, "when": "libTab=playlists", "blocks": [
+          { "type": "card", "colors": ["$miniFondo|#990E1F3C", "$miniFondo2|#66103F79"], "corner": 20, "padding": 12, "route": "liked", "blocks": [ { "type": "text", "text": "Liked songs", "size": 12 } ] },
+          { "type": "card", "colors": ["$miniFondo|#990E1F3C", "$miniFondo2|#66103F79"], "corner": 20, "padding": 12, "route": "downloaded", "blocks": [ { "type": "text", "text": "Descargadas", "size": 12 } ] },
+          { "type": "card", "colors": ["$miniFondo|#990E1F3C", "$miniFondo2|#66103F79"], "corner": 20, "padding": 12, "route": "top", "blocks": [ { "type": "text", "text": "Top 50", "size": 12 } ] },
+          { "type": "card", "colors": ["$miniFondo|#990E1F3C", "$miniFondo2|#66103F79"], "corner": 20, "padding": 12, "route": "library/local/albums", "blocks": [ { "type": "text", "text": "Locales", "size": 12 } ] }
+        ] },
         { "type": "actionButton", "text": "Nueva playlist", "sheet": "createPlaylist", "when": "libTab=playlists", "glass": { "blur": 26, "progressive": "topToBottom", "ramp": 0.8, "tint": "$miniFondo|#990E1F3C", "outline": true } },
-        { "type": "playlists", "source": "all", "layout": "grid", "columns": 2, "when": "libTab=playlists", "empty": "Todavía no creaste playlists", "glass": { "blur": 26, "progressive": "topToBottom", "ramp": 0.8, "tint": "$miniFondo|#990E1F3C", "outline": true } },
+        { "type": "playlists", "source": "library", "layout": "grid", "columns": 2, "when": "libTab=playlists", "empty": "Todavía no creaste playlists", "glass": { "blur": 26, "progressive": "topToBottom", "ramp": 0.8, "tint": "$miniFondo|#990E1F3C", "outline": true } },
         { "type": "songs", "source": "library", "searchable": true, "showMenu": true, "when": "libTab=songs", "empty": "Tu biblioteca está vacía", "glass": { "blur": 26, "progressive": "topToBottom", "ramp": 0.8, "tint": "$miniFondo|#990E1F3C", "outline": true } },
         { "type": "albums", "source": "library", "layout": "grid", "columns": 2, "when": "libTab=albums", "empty": "Todavía no tenés álbumes", "glass": { "blur": 26, "progressive": "topToBottom", "ramp": 0.8, "tint": "$miniFondo|#990E1F3C", "outline": true } },
         { "type": "artists", "source": "library", "layout": "grid", "columns": 3, "when": "libTab=artists", "empty": "Todavía no tenés artistas", "glass": { "blur": 26, "progressive": "topToBottom", "ramp": 0.8, "tint": "$miniFondo|#990E1F3C", "outline": true } }
@@ -449,8 +461,9 @@
         { "type": "nowPlaying", "showControls": true, "showLyrics": true },
         { "type": "lyrics", "height": 180, "blur": 2.5, "sweep": true, "seek": true },
         { "type": "row", "gap": 10, "blocks": [
-          { "type": "actionButton", "text": "Ecualizador H848", "route": "equalizer" },
-          { "type": "actionButton", "text": "Salida de audio", "sheet": "output" }
+          { "type": "card", "colors": ["$miniFondo|#990E1F3C", "$miniFondo2|#66103F79"], "corner": 22, "padding": 14, "route": "library/local/albums", "blocks": [ { "type": "text", "text": "Canciones locales", "size": 13 } ] },
+          { "type": "card", "colors": ["$miniFondo|#990E1F3C", "$miniFondo2|#66103F79"], "corner": 22, "padding": 14, "route": "equalizer", "blocks": [ { "type": "text", "text": "Ecualizador H848", "size": 13 } ] },
+          { "type": "card", "colors": ["$miniFondo|#990E1F3C", "$miniFondo2|#66103F79"], "corner": 22, "padding": 14, "sheet": "output", "blocks": [ { "type": "text", "text": "Salida de audio", "size": 13 } ] }
         ] },
         { "type": "row", "gap": 10, "blocks": [
           { "type": "actionButton", "text": "Velocidad", "sheet": "speed", "filled": false },
