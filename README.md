@@ -51,6 +51,10 @@ Están en la página del módulo y en **Personalizar** del player:
 
 Mochy 8.5.x, Android 8+. El glass corre nativo en Android 13+ y se transpila a OpenGL ES 3.0 con dual-kawase en Android 10–12; en 7–9 usa el `fallback`. Si un shader no compila, Mochy deja el frost por defecto y lo indica en la ficha del módulo.
 
+## Créditos
+
+El shader de Liquid Glass está basado en el ejemplo oficial de la [wiki de Mochy Music](https://mochy.fun/wiki/#modules-glass). Gracias a [realidkroo](https://github.com/realidkroo/Mochy-Music) por el reproductor y por la documentación que hace posible este módulo.
+
 ## Licencia
 
 MIT. Las fuentes Barlow Condensed se distribuyen bajo SIL OFL (`module/fonts/OFL.txt`). El emblema es una creación original; el escudo oficial de Boca Juniors es marca registrada del club y no se incluye.
