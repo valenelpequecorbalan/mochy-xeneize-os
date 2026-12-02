@@ -1,6 +1,6 @@
 ﻿# Xeneize OS
 
-**Versión 1.0.3 · primera versión pública (tercer parche).**
+**Versión 1.0.4 · primera versión pública (cuarto parche).**
 
 Un módulo de apariencia para [Mochy Music](https://github.com/realidkroo/Mochy-Music): Liquid Glass azul y oro, con el mismo degradado azul en el mini player, las tarjetas, la barra de navegación y el panel de controles. La letra del mini va en amarillo.
 
@@ -50,6 +50,12 @@ Están en la página del módulo y en **Personalizar** del player:
 ## Compatibilidad
 
 Mochy 8.5.x, Android 8+. El glass corre nativo en Android 13+ y se transpila a OpenGL ES 3.0 con dual-kawase en Android 10–12; en 7–9 usa el `fallback`. Si un shader no compila, Mochy deja el frost por defecto y lo indica en la ficha del módulo.
+
+## Cambios en 1.0.4
+
+- La tarjeta **Locales** abre `library/local/added`: una lista plana de canciones locales, no la vista por álbumes. Las canciones que Mochy haya importado del teléfono aparecen juntas.
+
+Para que aparezcan tus archivos, primero importalos en Mochy desde **Ajustes → Almacenamiento / Importar música local** y dándole permiso de archivos de audio. El módulo solo pone el acceso; el escaneo lo hace la app.
 
 ## Cambios en 1.0.3
 
