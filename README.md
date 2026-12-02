@@ -1,6 +1,6 @@
-# Xeneize OS
+﻿# Xeneize OS
 
-**Versión 1.0.2 · primera versión pública (segundo parche).**
+**Versión 1.0.3 · primera versión pública (tercer parche).**
 
 Un módulo de apariencia para [Mochy Music](https://github.com/realidkroo/Mochy-Music): Liquid Glass azul y oro, con el mismo degradado azul en el mini player, las tarjetas, la barra de navegación y el panel de controles. La letra del mini va en amarillo.
 
@@ -51,10 +51,11 @@ Están en la página del módulo y en **Personalizar** del player:
 
 Mochy 8.5.x, Android 8+. El glass corre nativo en Android 13+ y se transpila a OpenGL ES 3.0 con dual-kawase en Android 10–12; en 7–9 usa el `fallback`. Si un shader no compila, Mochy deja el frost por defecto y lo indica en la ficha del módulo.
 
-## Cambios en 1.0.2
+## Cambios en 1.0.3
 
-- Home usa el mismo degradado azul que Biblioteca: la barra de búsqueda, la tarjeta “Suena ahora”, las estadísticas y la lista de canciones toman el azul del vidrio.
-- La fila de canciones pasó de tarjetas opacas a lista con vidrio (`layout: "list"`), para que también se vea azul.
+- Tarjetas parejas: 4 por fila, etiquetas cortas, texto blanco, `lines: 1`, un tamaño único (las filas se reparten en partes iguales).
+- Mini player con margen lateral/inferior (padding 12) para que la portada/video no se corte en el borde.
+- Canciones sin letra: en vez de dejar hueco, muestra un bloque “A continuación” con la cola (3 canciones) en vidrio.
 
 Probado en emulador antes de publicar.
 
@@ -71,3 +72,4 @@ El shader de Liquid Glass está basado en el ejemplo oficial de la [wiki de Moch
 ## Licencia
 
 MIT. Las fuentes Barlow Condensed se distribuyen bajo SIL OFL (`module/fonts/OFL.txt`). El emblema es una creación original; el escudo oficial de Boca Juniors es marca registrada del club y no se incluye.
+
